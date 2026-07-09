@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CVS II — MCQ Practice (150 Questions)</title>
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--card2:#273449;--txt:#e2e8f0;--mut:#94a3b8;--acc:#38bdf8;--good:#22c55e;--bad:#ef4444;--brd:#334155;--warn:#fbbf24}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Thai",sans-serif;background:var(--bg);color:var(--txt);line-height:1.55}
+  header{padding:18px 16px;background:linear-gradient(135deg,#1e3a8a,#0369a1);position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+  header h1{margin:0;font-size:18px}
+  header p{margin:4px 0 0;font-size:12px;color:#cbd5e1}
+  .wrap{max-width:820px;margin:0 auto;padding:16px}
+  .menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:560px){.menu{grid-template-columns:1fr}}
+  .topic-btn{background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:14px;cursor:pointer;text-align:left;color:var(--txt);transition:.15s;font-size:14px}
+  .topic-btn:hover{border-color:var(--acc);transform:translateY(-2px)}
+  .topic-btn b{display:block;font-size:15px;margin-bottom:3px}
+  .topic-btn span{font-size:12px;color:var(--mut)}
+  .allbtn{background:linear-gradient(135deg,#0891b2,#0e7490);grid-column:1/-1;text-align:center;font-weight:700}
+  .bar{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .btn{background:var(--card2);border:1px solid var(--brd);color:var(--txt);border-radius:8px;padding:8px 14px;cursor:pointer;font-size:13px}
+  .btn:hover{border-color:var(--acc)}
+  .btn.primary{background:var(--acc);color:#08131f;font-weight:700;border:none}
+  .progress{height:6px;background:var(--card);border-radius:99px;overflow:hidden;margin-bottom:14px}
+  .progress>div{height:100%;background:var(--acc);width:0;transition:.3s}
+  .qcard{background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:18px;margin-bottom:14px}
+  .qmeta{font-size:12px;color:var(--mut);margin-bottom:8px;display:flex;justify-content:space-between}
+  .qtext{font-size:15px;font-weight:600;margin-bottom:14px}
+  .opt{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--brd);border-radius:10px;padding:11px 13px;margin-bottom:9px;cursor:pointer;color:var(--txt);font-size:14px;transition:.12s}
+  .opt:hover{border-color:var(--acc)}
+  .opt .lead{font-weight:700;color:var(--acc);margin-right:8px}
+  .opt.correct{background:rgba(34,197,94,.16);border-color:var(--good)}
+  .opt.wrong{background:rgba(239,68,68,.16);border-color:var(--bad)}
+  .opt.correct .lead{color:var(--good)}
+  .opt.wrong .lead{color:var(--bad)}
+  .opt[disabled]{cursor:default}
+  .exp{margin-top:10px;padding:12px;background:rgba(56,189,248,.08);border-left:3px solid var(--acc);border-radius:6px;font-size:13.5px;display:none}
+  .exp.show{display:block}
+  .exp b{color:var(--acc)}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+  .score{background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:22px;text-align:center;margin-bottom:14px}
+  .score .big{font-size:40px;font-weight:800;color:var(--acc)}
+  .hidden{display:none}
+  .tag{font-size:11px;background:var(--card2);border:1px solid var(--brd);padding:2px 8px;border-radius:99px;color:var(--mut)}
+  footer{text-align:center;font-size:11px;color:var(--mut);padding:20px}
+  .review-item{border-bottom:1px solid var(--brd);padding:10px 0;font-size:13px}
+  .rc{color:var(--good)}.rw{color:var(--bad)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🫀 CVS II — MCQ Practice Bank</h1>
+  <p>150 questions · 13 topics · English · 5 options with explanations — CVS II (322334), Univ. of Phayao</p>
+</header>
+<div class="wrap">
+  <div id="home"></div>
+  <div id="quiz" class="hidden"></div>
+  <div id="result" class="hidden"></div>
+</div>
+<footer>สร้างเพื่อฝึกสอบ CVS II · เนื้อหาเพื่อการเรียน/สอบ ไม่ใช่คำแนะนำการรักษาผู้ป่วยจริง · โปรดตรวจสอบกับตำรา/อาจารย์</footer>
+
+<script>
+/* ===== QUESTION BANK ===== */
+const DATA = [
+{name:"1. Vascular Pathology", qs:[
+ {q:"A 60-year-old with long-standing hypertension and type 2 diabetes has kidney biopsy showing homogeneous, waxy, pink thickening of afferent arteriolar walls with luminal narrowing. Which lesion is this?",o:["Hyperplastic arteriolosclerosis","Hyaline arteriolosclerosis","Mönckeberg medial calcific sclerosis","Fibrinoid necrosis","Atherosclerosis"],a:1,e:"Hyaline arteriolosclerosis — the 'fingerprint of hypertension', worsened by diabetes (plasma protein leakage + basement membrane matrix)."},
+ {q:"A patient with diastolic BP 130 mmHg and grade 4 retinopathy has renal arterioles showing concentric 'onion-skin' layering of smooth muscle. This is characteristic of:",o:["Benign nephrosclerosis","Hyaline arteriolosclerosis","Hyperplastic arteriolosclerosis of malignant hypertension","Mönckeberg sclerosis","Diabetic microangiopathy"],a:2,e:"Hyperplastic (onion-skin) arteriolosclerosis ± fibrinoid necrosis is the hallmark of malignant/accelerated hypertension."},
+ {q:"An 80-year-old man's pelvic X-ray shows 'pipe-stem' calcification of the radial and femoral arteries. The lumen is not narrowed and he is asymptomatic. Diagnosis?",o:["Atherosclerosis","Mönckeberg medial calcific sclerosis","Polyarteritis nodosa","Hyaline arteriolosclerosis","Temporal arteritis"],a:1,e:"Mönckeberg = calcification of the media of muscular arteries; lumen spared → no clinical significance."},
+ {q:"Atherosclerotic plaques are MOST commonly and severely found in which vessel?",o:["Ascending aorta","Abdominal aorta (below renal arteries)","Pulmonary artery","Renal vein","Internal thoracic artery"],a:1,e:"Order of severity: lower abdominal aorta > coronary > popliteal > descending thoracic aorta > internal carotid > circle of Willis."},
+ {q:"Which is the MOST important factor initiating thrombus formation over an atherosclerotic plaque?",o:["Turbulent flow alone","Hypercoagulability alone","Endothelial injury","Venous stasis","Hyperlipidemia alone"],a:2,e:"In arterial thrombosis, endothelial injury (from the plaque) is the dominant component of Virchow's triad."},
+ {q:"A 70-year-old smoker has a pulsatile abdominal mass. The MOST common underlying cause of an abdominal aortic aneurysm is:",o:["Syphilis","Marfan syndrome","Atherosclerosis","Cystic medial degeneration","Vasculitis"],a:2,e:"AAA is usually atherosclerotic, below the renal arteries; risk of rupture rises sharply >5 cm (25–40%/5 yr)."},
+ {q:"An ascending thoracic aortic aneurysm in a tall young man with lens dislocation is most associated with a mutation in which gene?",o:["LMNA","FBN1 (fibrillin-1)","LDLR","PKD1","COL4A5"],a:1,e:"Marfan syndrome = FBN1 mutation → defective fibrillin/elastin → cystic medial degeneration → ascending aortic aneurysm/dissection."},
+ {q:"A syphilitic (luetic) aneurysm classically results from obliterative endarteritis of the vasa vasorum and involves which segment, with a 'tree-bark' intima?",o:["Abdominal aorta","Popliteal artery","Ascending aorta/arch","Circle of Willis","Coronary artery"],a:2,e:"Tertiary syphilis → endarteritis obliterans of vasa vasorum → medial necrosis of the ascending aorta; intima shows tree-bark wrinkling."},
+ {q:"A 65-year-old with hypertension has sudden 'tearing' chest pain radiating to the back. CT shows an intimal tear in the ascending aorta with a false lumen (Stanford Type A). Best initial management principle?",o:["Observation","Immediate surgical repair","Thrombolysis","Long-term anticoagulation only","Antibiotics"],a:1,e:"Stanford Type A (involves ascending aorta) is a surgical emergency (risk of tamponade, AR, coronary occlusion). Type B is often managed medically."},
+ {q:"The single most important predisposing factor for aortic dissection is:",o:["Diabetes mellitus","Hypertension","Hyperlipidemia","Smoking","Obesity"],a:1,e:"Hypertension is the most common risk factor; connective tissue disease (Marfan/Ehlers-Danlos) and bicuspid aortic valve also predispose."},
+ {q:"A middle-aged man with hepatitis B has fever, weight loss, renal infarcts, and abdominal pain. Angiography shows microaneurysms of medium arteries with fibrinoid necrosis, sparing the lungs. Diagnosis?",o:["Giant cell arteritis","Polyarteritis nodosa","Kawasaki disease","Buerger disease","Takayasu arteritis"],a:1,e:"PAN: medium-vessel necrotizing vasculitis, HBV-associated, lesions of different ages, fibrinoid necrosis; classically spares the lungs."},
+ {q:"A 72-year-old woman has new headache, jaw claudication, and transient vision loss. ESR is markedly elevated. Temporal artery biopsy would likely show:",o:["Fibrinoid necrosis of small vessels","Granulomatous inflammation with giant cells at the internal elastic lamina","Onion-skin arteriolosclerosis","Bland platelet thrombi","Foam cells"],a:1,e:"Giant cell (temporal) arteritis: granulomas + giant cells fragmenting the internal elastic lamina; risk of blindness; responds to steroids."},
+ {q:"A 3-year-old has 5 days of fever, conjunctivitis, rash, red lips, and cervical lymphadenopathy. The most feared complication is:",o:["Aortic dissection","Coronary artery aneurysm","Renal microaneurysm","Digital gangrene","Subarachnoid hemorrhage"],a:1,e:"Kawasaki disease (child <5): coronary artery aneurysms in ~70%; treated with IVIG + aspirin."},
+ {q:"A 34-year-old man who smokes heavily has painful ulcers of the fingertips and intermittent claudication; smoking cessation causes remission. Diagnosis?",o:["Raynaud disease","Buerger disease (thromboangiitis obliterans)","Giant cell arteritis","Kawasaki disease","Atherosclerosis"],a:1,e:"Buerger disease: segmental thrombosing vasculitis of small/medium vessels in young male smokers; can progress to gangrene."},
+ {q:"Secondary Raynaud phenomenon is MOST strongly associated with which condition?",o:["Systemic sclerosis (scleroderma)","Diabetes mellitus","Hyperthyroidism","Iron deficiency","Chronic kidney disease"],a:0,e:"~80% of systemic sclerosis patients have secondary Raynaud; also SLE (~20%). Primary Raynaud (>80% of cases) has no underlying disease."},
+ {q:"Deep venous thrombosis is best explained by Virchow's triad, which consists of:",o:["Stasis, endothelial injury, hypercoagulability","Inflammation, calcification, necrosis","Hypertension, hyperlipidemia, smoking","Ischemia, reperfusion, fibrosis","Emboli, edema, cyanosis"],a:0,e:"Virchow's triad: venous stasis + endothelial injury + hypercoagulability."},
+ {q:"Approximately 90% of pulmonary emboli arise from thrombi in the:",o:["Superficial saphenous vein","Deep veins of the lower extremities (iliofemoral)","Upper extremity veins","Portal vein","Renal vein"],a:1,e:"Most PEs (and the most fatal) originate from deep leg veins, especially iliofemoral."},
+ {q:"A purple skin plaque on an AIDS patient shows spindle cells and extravasated erythrocytes. The causative agent is:",o:["HPV","HHV-8 (Human herpesvirus 8)","EBV","CMV","HTLV-1"],a:1,e:"Kaposi sarcoma is caused by HHV-8; ~30% of AIDS patients are affected."},
+ {q:"Which vascular tumor is malignant and carries a poor prognosis with few 5-year survivors?",o:["Capillary hemangioma","Cavernous hemangioma","Glomus tumor","Angiosarcoma","Cystic hygroma"],a:3,e:"Angiosarcoma is a malignant endothelial neoplasm (liver angiosarcoma linked to arsenic, thorotrast, PVC)."},
+ {q:"A capillary hemangioma of infancy typically:",o:["Requires urgent surgery","Regresses spontaneously by ~age 7","Metastasizes early","Is caused by HHV-8","Transforms into angiosarcoma"],a:1,e:"Infantile capillary (strawberry) hemangioma proliferates then spontaneously involutes in 75–95% by ~age 7."}
+]},
+{name:"2. Heart Pathology", qs:[
+ {q:"Which is the MOST common congenital heart anomaly?",o:["Atrial septal defect","Ventricular septal defect","Patent ductus arteriosus","Tetralogy of Fallot","Coarctation of aorta"],a:1,e:"VSD is the most common congenital cardiac malformation; small ones may close spontaneously."},
+ {q:"A patient with a large unrepaired VSD develops cyanosis, clubbing, and reversal of the shunt after pulmonary vascular resistance exceeds systemic. This is:",o:["Tetralogy of Fallot","Eisenmenger syndrome","Ebstein anomaly","Coarctation","Cor pulmonale"],a:1,e:"Eisenmenger syndrome = long-standing left→right shunt raises PVR until the shunt reverses to right→left, causing cyanosis."},
+ {q:"In Tetralogy of Fallot, the degree of cyanosis is MOST determined by which component?",o:["Ventricular septal defect","Overriding aorta","Degree of pulmonary (RV outflow) stenosis","Right ventricular hypertrophy","Atrial septal defect"],a:2,e:"Severity of pulmonary stenosis governs the magnitude of right-to-left shunting and cyanosis in TOF."},
+ {q:"A child with TOF suddenly squats during a cyanotic 'tet spell'. Squatting helps by:",o:["Decreasing systemic venous return","Increasing systemic vascular resistance (afterload), reducing R→L shunt","Lowering pulmonary pressure","Increasing heart rate","Decreasing preload"],a:1,e:"Squatting increases SVR/afterload, which decreases the right-to-left shunt and improves pulmonary blood flow."},
+ {q:"A cyanotic neonate has the aorta arising from the right ventricle and pulmonary artery from the left ventricle. Survival requires a shunt. Diagnosis?",o:["Tetralogy of Fallot","Transposition of great arteries","Truncus arteriosus","Tricuspid atresia","VSD"],a:1,e:"TGA creates two parallel circuits; survival depends on mixing via ASD/VSD/PDA. Associated with maternal diabetes."},
+ {q:"Which drug is used to CLOSE a patent ductus arteriosus in a premature infant?",o:["Prostaglandin E1","Indomethacin","Digoxin","Adenosine","Dobutamine"],a:1,e:"Indomethacin (a prostaglandin synthesis inhibitor) closes a PDA; PGE1/PGE2 keeps it open."},
+ {q:"Coarctation of the aorta is MOST commonly associated with which valvular anomaly and which syndrome?",o:["Bicuspid aortic valve; Turner syndrome","Mitral prolapse; Marfan","Pulmonic stenosis; Down syndrome","Tricuspid atresia; DiGeorge","Ebstein; Noonan"],a:0,e:"Coarctation → bicuspid aortic valve in ~2/3; strongly linked to Turner syndrome. Hallmark: upper-limb BP > lower-limb, rib notching."},
+ {q:"The pathognomonic myocardial lesion of acute rheumatic fever is the Aschoff body, which contains characteristic cells with 'owl-eye/caterpillar' nuclei called:",o:["Reed-Sternberg cells","Anitschkow cells","Foam cells","Aschoff giant cells only","Langhans cells"],a:1,e:"Anitschkow cells (activated macrophages) within Aschoff bodies have a central chromatin ribbon → owl-eye (cross-section)/caterpillar (longitudinal)."},
+ {q:"Acute rheumatic fever follows pharyngitis with group A streptococcus via which mechanism?",o:["Direct bacterial invasion of myocardium","Molecular mimicry: antibodies to M protein cross-react with heart tissue","IgE-mediated hypersensitivity","Toxin-mediated necrosis","Immune complex deposition from endocarditis"],a:1,e:"Type II hypersensitivity: anti-M-protein antibodies cross-react with cardiac/joint glycoproteins (molecular mimicry)."},
+ {q:"Chronic rheumatic heart disease is the single most common cause of which valvular lesion, producing a 'fish-mouth' valve?",o:["Aortic regurgitation","Mitral stenosis","Pulmonic stenosis","Tricuspid regurgitation","Aortic stenosis"],a:1,e:"RHD is virtually the sole cause of mitral stenosis; leaflets thicken and fuse into a fish-mouth orifice."},
+ {q:"Which is a MAJOR criterion (Jones) for acute rheumatic fever?",o:["Fever","Arthralgia","Prolonged PR interval","Sydenham chorea","Elevated CRP"],a:3,e:"Major (JONES): Joint (migratory polyarthritis), carditis, Nodules, Erythema marginatum, Sydenham chorea. Fever/arthralgia/prolonged PR/↑CRP are minor."},
+ {q:"Acute infective endocarditis on a normal valve, with rapid destruction, is most often caused by:",o:["Streptococcus viridans","Staphylococcus aureus","Staphylococcus epidermidis","Enterococcus","HACEK organisms"],a:1,e:"S. aureus causes acute IE on normal valves; S. viridans causes subacute IE on previously abnormal valves."},
+ {q:"In an intravenous drug user with infective endocarditis, which valve is most commonly involved?",o:["Mitral","Aortic","Tricuspid","Pulmonic","Both mitral and aortic"],a:2,e:"IVDU IE typically affects the tricuspid (right-sided) valve, most often with S. aureus from skin flora."},
+ {q:"Which peripheral sign of infective endocarditis is PAINFUL and immune-mediated?",o:["Janeway lesion","Osler node","Splinter hemorrhage","Roth spot","Petechiae"],a:1,e:"Osler nodes = painful, immune-complex mediated (fingers/toes). Janeway lesions = painless, septic emboli (palms/soles)."},
+ {q:"Small, sterile, verrucous vegetations on BOTH surfaces of the mitral valve in a patient with SLE describe:",o:["Rheumatic endocarditis","Libman-Sacks endocarditis","Marantic endocarditis","Infective endocarditis","Carcinoid valve disease"],a:1,e:"Libman-Sacks (SLE) endocarditis: sterile verrucae on either side of valve leaflets; usually heals without scarring."},
+ {q:"Nonbacterial thrombotic (marantic) endocarditis is most associated with:",o:["Rheumatic fever","Underlying malignancy (e.g., adenocarcinoma) or DIC","SLE","IV drug use","Prior dental work"],a:1,e:"Marantic (NBTE): sterile fibrin-platelet vegetations on normal valves in cancer/DIC/cachexia; risk of embolization."},
+ {q:"Which biomarker is the MOST specific for myocardial infarction and remains elevated for 7–10 days?",o:["CK-MB","Myoglobin","AST","Cardiac troponin","LDH"],a:3,e:"Cardiac troponin I/T is most specific; rises 4–6 h, stays elevated 7–10 days. CK-MB normalizes in 2–3 days (useful for reinfarction)."},
+ {q:"A myocardial infarct 2 days old is examined histologically. The predominant finding is:",o:["Wavy fibers only","Coagulative necrosis with dense neutrophilic infiltrate","Macrophages removing debris","Granulation tissue","Dense collagenous scar"],a:1,e:"Days 1–3: coagulative necrosis + neutrophils. Macrophages (3–7 d), granulation (7–10 d), scar (>2 weeks)."},
+ {q:"Free-wall rupture with hemopericardium and tamponade after MI is MOST likely to occur at which time, when the wall is weakest?",o:["Within 1 hour","3–7 days","Immediately","4 weeks","2 months"],a:1,e:"Rupture risk peaks at 3–7 days (macrophage phase, weakest wall): free wall→tamponade, septum→VSD, papillary muscle→acute MR."},
+ {q:"A young athlete dies suddenly. Autopsy shows asymmetric septal hypertrophy with myofiber disarray. Diagnosis?",o:["Dilated cardiomyopathy","Hypertrophic cardiomyopathy","Restrictive cardiomyopathy","Myocarditis","Amyloidosis"],a:1,e:"HCM: autosomal dominant sarcomere gene mutation, asymmetric septal hypertrophy, myofiber disarray, SAM→LVOT obstruction; sudden death in young athletes."}
+]}
+,
+{name:"3. Lab CVS Pathology", qs:[
+ {q:"On gross exam, how do you quickly distinguish the left ventricle from the right ventricle?",o:["RV wall is ~3x thicker than LV","LV wall is thick and rounded; RV is thin and crescent-shaped","LV has coarser trabeculae","RV contains the mitral valve","LV is crescent-shaped"],a:1,e:"LV wall is thick/rounded (~3x RV); RV is thin, crescent-shaped, with coarse trabeculae."},
+ {q:"A microscopic slide labelled 'CVS 3, aortic atherosclerosis' shows needle-shaped empty clefts within the intima. These are:",o:["Amyloid deposits","Cholesterol clefts","Aschoff bodies","Calcium deposits","Fibrin strands"],a:1,e:"Cholesterol clefts = spaces left after cholesterol crystals dissolve during processing; hallmark of atheroma, with foam cells."},
+ {q:"Slide 'CVS 2' shows a coronary artery with an atheromatous plaque and an overlying luminal thrombus. This corresponds clinically to:",o:["Stable angina","Acute coronary syndrome / MI","Mönckeberg sclerosis","Cor pulmonale","Myocarditis"],a:1,e:"Plaque disruption + superimposed thrombus occluding the lumen → acute coronary syndrome/MI."},
+ {q:"Slide 'CVS 4' shows golden-brown perinuclear pigment in aged myocardium ('wear-and-tear'). It is:",o:["Hemosiderin","Lipofuscin","Melanin","Bilirubin","Anthracotic pigment"],a:1,e:"Lipofuscin = wear-and-tear pigment from lysosomal lipid turnover; accumulates with age (brown atrophy)."},
+ {q:"Slide 'CVS 5, cardiac hypertrophy' shows enlarged myocytes with large, rectangular, hyperchromatic nuclei. These nuclei are often described as:",o:["Owl-eye","Boxcar","Raisinoid","Ground-glass","Signet-ring"],a:1,e:"Hypertrophied myocytes show enlarged 'boxcar' (rectangular hyperchromatic) nuclei."},
+ {q:"Slide 'CVS 6-2, healed myocardial infarction' would show:",o:["Neutrophilic infiltrate","Coagulative necrosis","Dense collagenous scar with few myocytes","Granulation tissue with neovessels","Contraction band necrosis"],a:2,e:"Healed MI (>2 weeks–months) = dense fibrous scar replacing myocytes; inflammation has resolved."},
+ {q:"Slide 'CVS 7-1, infective (bacterial) myocarditis' is best distinguished from viral myocarditis by the presence of:",o:["Lymphocytic infiltrate","Neutrophils and microabscesses","Aschoff bodies","Granulomas","Eosinophils"],a:1,e:"Bacterial myocarditis: neutrophils + microabscesses; viral myocarditis: lymphocytic/mononuclear infiltrate."},
+ {q:"Slide 'CVS 8, rheumatic carditis' is identified by the presence of:",o:["Cholesterol clefts","Aschoff bodies with Anitschkow cells","Foam cells","Boxcar nuclei","Amyloid"],a:1,e:"Rheumatic carditis: Aschoff bodies (fibrinoid necrosis) containing Anitschkow cells."},
+ {q:"To differentiate lipofuscin from hemosiderin on histology, which special stain is used (hemosiderin positive)?",o:["Congo red","Prussian blue (Perls)","PAS","Masson trichrome","Ziehl-Neelsen"],a:1,e:"Hemosiderin (iron) stains with Prussian blue; lipofuscin does not. Hemosiderin-laden macrophages = 'heart failure cells'."},
+ {q:"An acute (1–3 day old) MI is distinguished from a healed MI microscopically by the presence of:",o:["Collagenous scar","Neutrophilic infiltrate with coagulative necrosis","Neovascularization","Absence of any cells","Boxcar nuclei"],a:1,e:"Acute MI (1–3 d): coagulative necrosis + neutrophils. Healed MI: fibrous scar."}
+]},
+{name:"4. Pathophysiology of Heart Failure", qs:[
+ {q:"Heart failure with reduced ejection fraction (HFrEF, systolic failure) is defined by an LVEF of:",o:["<50%","≥50%","Exactly 60%","<70%","≥40% but <50% only"],a:0,e:"HFrEF = LVEF <50% (impaired contraction). HFpEF (diastolic) = LVEF ≥50%."},
+ {q:"In acute heart failure, the 'backward' pathway causing pulmonary edema results from:",o:["↓forward stroke volume","↑LVEDP → ↑LA pressure (PCWP) → pressure back to pulmonary veins","↑renal blood flow","↓systemic vascular resistance","↑natriuretic peptide"],a:1,e:"Backward failure: rising LVEDP raises LA pressure/PCWP → fluid leaks into alveoli → pulmonary edema."},
+ {q:"Which counter-regulatory hormone opposes the RAAS by promoting vasodilation, natriuresis, and diuresis in heart failure?",o:["Aldosterone","Angiotensin II","Natriuretic peptides (ANP/BNP)","Norepinephrine","Endothelin-1"],a:2,e:"ANP (atrial, acute) and BNP (ventricular, chronic) inhibit RAAS, vasodilate, promote diuresis, and inhibit hypertrophy/fibrosis."},
+ {q:"The enzyme neprilysin worsens heart failure compensation by:",o:["Producing angiotensin II","Degrading natriuretic peptides","Releasing renin","Stimulating aldosterone","Increasing sympathetic tone"],a:1,e:"Neprilysin degrades natriuretic peptides; its inhibition (sacubitril/ARNI) preserves beneficial ANP/BNP effects."},
+ {q:"BNP is released predominantly from which chamber and in which phase?",o:["Atrium in acute stretch","Ventricle in chronic stretch","Aorta in systole","AV node during tachycardia","Right atrium only"],a:1,e:"ANP is released from atria (acute atrial stretch); BNP from ventricles (chronic ventricular stretch)."},
+ {q:"Left ventricular failure classically produces which symptom due to pulmonary congestion?",o:["Ankle edema","Hepatomegaly","Orthopnea / paroxysmal nocturnal dyspnea","Ascites","Jugular venous distension"],a:2,e:"LV failure → pulmonary congestion → dyspnea, orthopnea, PND. RV failure → systemic congestion (edema, hepatomegaly, ascites)."},
+ {q:"Isolated right ventricular failure produces which set of findings?",o:["Pulmonary edema and orthopnea","Ankle edema, hepatomegaly, ascites (systemic venous congestion)","Cardiogenic shock only","Hemoptysis","Wheezing"],a:1,e:"RV backward failure → systemic venous congestion: peripheral edema, hepatomegaly, ascites, ↑JVP."},
+ {q:"In the vicious cycle of heart failure, which two systems are chronically over-activated and drive maladaptive remodeling?",o:["Parasympathetic + natriuretic peptides","Sympathetic nervous system + RAAS","Kallikrein + bradykinin","Insulin + glucagon","Thyroid + cortisol"],a:1,e:"SNS + RAAS over-activation increases afterload, Na/water retention, and O2 demand → progressive remodeling."},
+ {q:"According to the Bowditch (Treppe) effect, cardiac output begins to fall once heart rate exceeds approximately:",o:["60 bpm","90 bpm","140–150 bpm","200 bpm","100 bpm"],a:2,e:"Beyond ~140–150 bpm, diastolic filling time falls too much and CO declines."},
+ {q:"Activation of the tubuloglomerular/juxtaglomerular feedback in heart failure leads to release of renin from the:",o:["Zona glomerulosa","Macula densa/JG apparatus","Collecting duct","Proximal tubule","Adrenal medulla"],a:1,e:"↓renal perfusion → macula densa/JG apparatus releases renin → angiotensin II → aldosterone → Na/water retention."}
+]},
+{name:"5. Pathophysiology of Shock", qs:[
+ {q:"Using BP = EDV × EF × HR × SVR, distributive shock is characterized primarily by a fall in which variable?",o:["EDV (preload)","EF (contractility)","HR","SVR (afterload)","All equally"],a:3,e:"Distributive shock (septic/anaphylactic/neurogenic) = vasodilation → low SVR, wide pulse pressure, warm skin."},
+ {q:"Which type of shock typically presents with WARM, flushed skin and a wide pulse pressure?",o:["Hypovolemic","Cardiogenic","Obstructive","Distributive","Hemorrhagic"],a:3,e:"Distributive (high-output) shock: vasodilation → warm skin, wide pulse pressure, low SVR. The others are cold (low-output)."},
+ {q:"A trauma patient with spinal cord injury above T6 develops hypotension WITH bradycardia. Which shock is this?",o:["Hypovolemic","Cardiogenic","Neurogenic","Septic","Obstructive"],a:2,e:"Neurogenic shock: autonomic disruption → ↓SVR plus unopposed vagal tone → bradycardia (unlike the tachycardia of other shocks)."},
+ {q:"Cardiogenic shock produces which hemodynamic profile?",o:["↓preload, ↓SVR","↑preload, ↑PCWP, ↓CO, ↑SVR","↓SVR, ↑CO","Normal PCWP, low SVR","↑CO, low PCWP"],a:1,e:"Pump failure: ↓CO with compensatory ↑SVR, ↑preload and ↑PCWP (pulmonary congestion)."},
+ {q:"Which of the following causes OBSTRUCTIVE shock?",o:["Diarrhea","Septicemia","Cardiac tamponade / massive pulmonary embolism","Acute MI with pump failure","Anaphylaxis"],a:2,e:"Obstructive shock: tension pneumothorax, massive PE, cardiac tamponade, atrial myxoma — physical obstruction to filling/flow."},
+ {q:"Anaphylactic shock is mediated by which hypersensitivity mechanism?",o:["Type I, IgE-mediated","Type II, cytotoxic","Type III, immune complex","Type IV, delayed","Non-immune"],a:0,e:"Anaphylaxis = IgE-mediated type I hypersensitivity; onset seconds–minutes after antigen (drugs, foods, stings, latex, contrast)."},
+ {q:"The biochemical marker of tissue hypoxia and anaerobic metabolism in shock is:",o:["Elevated troponin","Elevated lactate","Elevated BNP","Low potassium","High bicarbonate"],a:1,e:"Inadequate O2 delivery → anaerobic metabolism → lactate production; lactate is a key marker of hypoperfusion."},
+ {q:"Oxygen delivery (DO2) is described by which relationship?",o:["DO2 = CO × CaO2","DO2 = SVR × HR","DO2 = MAP / CO","DO2 = Hb × SVR","DO2 = PCWP × EF"],a:0,e:"DO2 = CO × CaO2, where CaO2 = (1.34 × Hb × SaO2) + (0.003 × PaO2)."},
+ {q:"The first-line treatment matched to hypovolemic shock is:",o:["Inotrope","Vasopressor","Intravenous fluids","Beta-blocker","Diuretic"],a:2,e:"Fluid for hypovolemic (↓preload); inotrope for cardiogenic (↓contractility); vasoactive for distributive (↓SVR); relieve obstruction for obstructive."},
+ {q:"A patient with hemorrhage has BP maintained by compensation. The expected hemodynamic pattern in hypovolemic shock is:",o:["↓EDV, ↑EF, ↑HR, ↑SVR","↑EDV, ↓EF, ↓SVR","↓SVR, ↑CO","↑preload, ↑PCWP","Normal everything"],a:0,e:"Hypovolemia: ↓EDV (preload) with compensatory ↑HR, ↑contractility, and ↑SVR (vasoconstriction)."}
+]}
+,
+{name:"6. Intro to CVS Drugs", qs:[
+ {q:"Stimulation of which receptor causes vasoconstriction of vascular smooth muscle?",o:["β2","M3","α1","D1","β1"],a:2,e:"α1 (and α2) → vasoconstriction; β2 → vasodilation; M3/NO → endothelium-dependent dilation."},
+ {q:"In the heart, sympathetic stimulation increases heart rate at the SA node mainly via which receptor?",o:["M2","β1","α1","β2","D1"],a:1,e:"Cardiac β1 receptors → ↑rate (SA), ↑contractility, ↑conduction. Parasympathetic M2 → ↓rate."},
+ {q:"Nitric-oxide–based vasodilators relax vascular smooth muscle mainly by increasing which second messenger?",o:["cAMP → inhibits MLCK","cGMP → activates MLCP","IP3 → releases Ca","DAG → activates PKC","Ca influx"],a:1,e:"NO/nitrates ↑cGMP → activate myosin light-chain phosphatase (MLCP) → vasodilation. (↑cAMP inhibits MLCK.)"},
+ {q:"In the fast-response ventricular action potential, phase 0 (rapid upstroke) is caused by:",o:["K efflux","Ca influx (L-type)","Fast Na influx","Cl influx","Na-K ATPase"],a:2,e:"Phase 0 = fast Na influx (ventricle/Purkinje); phase 2 = Ca influx; phase 3 = K efflux."},
+ {q:"Ezetimibe inhibits cholesterol absorption by blocking which intestinal transporter?",o:["SGLT2","NPC1L1","OATP1B1","PCSK9","HMG-CoA reductase"],a:1,e:"Ezetimibe targets NPC1L1 (Niemann-Pick C1-like 1) on enterocytes."},
+ {q:"Within the RAAS, an ACE inhibitor acts at which step?",o:["Blocks renin release","Converts angiotensinogen","Blocks conversion of angiotensin I to angiotensin II","Blocks the AT1 receptor","Blocks aldosterone receptor"],a:2,e:"ACE inhibitors block ACE (Ang I → Ang II); ARBs block AT1; MRAs block aldosterone receptor; DRIs block renin."},
+ {q:"Which receptor, when stimulated, causes vasodilation of skeletal muscle vasculature and bronchodilation?",o:["α1","β1","β2","M2","D1"],a:2,e:"β2 → smooth-muscle relaxation (vasodilation of skeletal-muscle vessels, bronchodilation)."},
+ {q:"Statins act on which enzyme in the endogenous cholesterol synthesis pathway?",o:["ATP-citrate lyase","HMG-CoA reductase","PCSK9","Lipoprotein lipase","NPC1L1"],a:1,e:"Statins competitively inhibit HMG-CoA reductase → ↑hepatic LDL receptor expression."},
+ {q:"In the nephron, thiazide diuretics act on which segment?",o:["Proximal convoluted tubule","Thick ascending limb","Distal convoluted tubule","Collecting duct","Loop of Henle (descending)"],a:2,e:"Thiazides block the Na-Cl cotransporter (NCC) in the early DCT; loop diuretics act on NKCC2 in the TAL."},
+ {q:"Opening of KATP channels in vascular smooth muscle (e.g., by minoxidil) causes vasodilation by:",o:["Ca influx","K efflux → hyperpolarization","Na influx","Cl efflux","Depolarization"],a:1,e:"KATP opening → K efflux → membrane hyperpolarization → closes voltage-gated Ca channels → vasodilation."}
+]},
+{name:"7. Diuretics", qs:[
+ {q:"Furosemide inhibits which transporter, and in which nephron segment?",o:["NCC in the DCT","NKCC2 in the thick ascending limb","ENaC in the collecting duct","Carbonic anhydrase in the PCT","SGLT2 in the PCT"],a:1,e:"Loop diuretics block the Na-K-2Cl cotransporter (NKCC2) in the thick ascending limb — the most potent natriuretics."},
+ {q:"Which electrolyte change is caused by LOOP diuretics but is OPPOSITE with thiazides?",o:["Hypokalemia","Metabolic alkalosis","Hypocalcemia (loops) vs hypercalcemia (thiazides)","Hyperuricemia","Hyponatremia"],a:2,e:"Loops increase Ca excretion (hypocalcemia); thiazides increase Ca reabsorption (hypercalcemia). 'Loops lose calcium.'"},
+ {q:"Rapid IV administration of furosemide is specifically associated with which adverse effect?",o:["Gynecomastia","Ototoxicity","Photosensitivity","Hyperkalemia","Gingival hyperplasia"],a:1,e:"High-dose/rapid IV loop diuretics can cause ototoxicity (tinnitus, hearing loss), usually reversible."},
+ {q:"Acetazolamide (a carbonic anhydrase inhibitor) characteristically causes which acid-base disturbance?",o:["Hyperchloremic metabolic acidosis (with bicarbonate loss)","Metabolic alkalosis","Respiratory acidosis","Respiratory alkalosis","No change"],a:0,e:"CAI blocks HCO3 reabsorption in the PCT → NaHCO3 wasting → hypokalemic hyperchloremic metabolic acidosis; alkaline urine."},
+ {q:"Spironolactone's most characteristic endocrine adverse effect (less common with eplerenone) is:",o:["Hyperglycemia","Gynecomastia","Hyperuricemia","Photosensitivity","Ototoxicity"],a:1,e:"Spironolactone binds androgen/progesterone receptors → gynecomastia, impotence, menstrual irregularity. Eplerenone is selective (<1%)."},
+ {q:"Which diuretic class carries the highest risk of HYPERkalemia?",o:["Loop diuretics","Thiazides","Carbonic anhydrase inhibitors","Potassium-sparing/MRA","SGLT2 inhibitors"],a:3,e:"K-sparing diuretics (amiloride) and MRAs (spironolactone/eplerenone) cause hyperkalemia; loops/thiazides/CAI cause hypokalemia."},
+ {q:"Thiazide diuretics are associated with which cluster of metabolic adverse effects?",o:["Hypoglycemia, hypolipidemia, hypouricemia","Hyperglycemia, hyperlipidemia, hyperuricemia, hypercalcemia","Hyperkalemia, metabolic acidosis","Hypercalciuria, hyperphosphatemia","Hypernatremia only"],a:1,e:"Thiazides: 'hyper-GLUC' — hyperGlycemia, hyperLipidemia, hyperUricemia, hyperCalcemia (plus hypokalemia, hyponatremia)."},
+ {q:"Tolvaptan increases free-water excretion (aquaresis) by antagonizing which receptor?",o:["V1 receptor","V2 receptor","AT1 receptor","Aldosterone receptor","ENaC"],a:1,e:"Tolvaptan is a V2-receptor antagonist → excretes free water without electrolyte loss; risk of hypernatremia/osmotic demyelination if corrected too fast."},
+ {q:"Amiloride produces its potassium-sparing effect by blocking which channel?",o:["NKCC2","NCC","ENaC (epithelial sodium channel)","SGLT2","Carbonic anhydrase"],a:2,e:"Amiloride blocks ENaC in the late DCT/collecting duct → mild natriuresis with K retention."},
+ {q:"SGLT2 inhibitors provide renoprotection primarily by:",o:["Blocking aldosterone","Restoring tubuloglomerular feedback and reducing intraglomerular pressure","Inhibiting neprilysin","Dilating the afferent arteriole","Increasing GFR"],a:1,e:"SGLT2i restore tubuloglomerular feedback (afferent vasoconstriction) → ↓intraglomerular pressure; also natriuresis/glucosuria."}
+]},
+{name:"8. Antihypertensive Drugs", qs:[
+ {q:"A dry cough and angioedema are characteristic adverse effects of which drug class, due to bradykinin accumulation?",o:["ARBs","ACE inhibitors","Calcium channel blockers","Beta-blockers","Thiazides"],a:1,e:"ACE inhibitors raise bradykinin → cough/angioedema; ARBs (which block AT1 directly) have much lower risk."},
+ {q:"Which calcium channel blocker is a non-dihydropyridine that is CONTRAINDICATED in HFrEF due to negative inotropy?",o:["Amlodipine","Nifedipine","Verapamil","Felodipine","Nicardipine"],a:2,e:"Non-DHP CCBs (verapamil, diltiazem) are strongly negative inotropes → avoid in HFrEF and avoid combining with beta-blockers."},
+ {q:"A pregnant woman needs blood pressure control. Which agent is a preferred, safe first-line choice?",o:["Lisinopril","Losartan","Methyldopa","Aliskiren","Spironolactone"],a:2,e:"Methyldopa (also labetalol, nifedipine, hydralazine) is safe in pregnancy; ACEi/ARB/DRI are teratogenic and contraindicated."},
+ {q:"Both ACE inhibitors and ARBs are CONTRAINDICATED in which condition?",o:["Diabetes","Bilateral renal artery stenosis","Post-myocardial infarction","Heart failure","Proteinuria"],a:1,e:"In bilateral renal artery stenosis, efferent arteriolar dilation from RAAS blockade precipitates acute kidney injury. Also contraindicated in pregnancy."},
+ {q:"Long-term high-dose hydralazine is associated with which adverse effect?",o:["Drug-induced lupus","Gingival hyperplasia","Hyperkalemia","Gynecomastia","Ototoxicity"],a:0,e:"Hydralazine (direct arteriolar dilator) can cause a drug-induced lupus-like syndrome, especially >200 mg/day, in women, long-term use."},
+ {q:"Minoxidil is characteristically associated with which adverse effect?",o:["Constipation","Hirsutism","Dry cough","Bradycardia","Hyperkalemia"],a:1,e:"Minoxidil (KATP opener) causes hirsutism and reflex tachycardia/fluid retention (needs beta-blocker + loop diuretic)."},
+ {q:"For a patient with resistant hypertension already on an ACEi + CCB + thiazide at maximal dose, the recommended add-on 4th agent is:",o:["Spironolactone","Hydralazine","Methyldopa","Prazosin","Clonidine"],a:0,e:"Spironolactone is the preferred add-on for resistant hypertension (Class IIa) when the standard triple therapy is maximized."},
+ {q:"In acute aortic dissection, which drug should be given FIRST to reduce shear stress before a vasodilator?",o:["Nitroprusside alone","A beta-blocker (e.g., esmolol)","Hydralazine","Nifedipine","Furosemide"],a:1,e:"Give a beta-blocker (esmolol) first to control HR/shear stress; a vasodilator alone would cause reflex tachycardia, worsening the tear."},
+ {q:"An α1-blocker such as prazosin is well known for which adverse effect, especially with the first dose?",o:["Reflex bradycardia","First-dose orthostatic hypotension","Hyperkalemia","Cough","Bronchospasm"],a:1,e:"α1-blockers cause first-dose orthostatic hypotension; ALLHAT showed doxazosin increased HF vs chlorthalidone → not first-line monotherapy."},
+ {q:"Which beta-blocker feature makes carvedilol and nebivolol 'vasodilatory'?",o:["Pure β1 selectivity","Additional α1-blockade (carvedilol) or NO release (nebivolol)","Intrinsic sympathomimetic activity","K-channel blockade","Calcium-channel blockade"],a:1,e:"Carvedilol adds α1-blockade; nebivolol releases nitric oxide — both add vasodilation and have a better metabolic profile."}
+]}
+,
+{name:"9. Drugs used in Heart Failure", qs:[
+ {q:"Which four drug classes form the 'four pillars' of guideline-directed medical therapy (GDMT) that reduce mortality in HFrEF?",o:["Digoxin, diuretic, nitrate, CCB","ARNI, beta-blocker, MRA, SGLT2 inhibitor","ACEi, digoxin, ivabradine, statin","Loop diuretic, thiazide, spironolactone, hydralazine","CCB, beta-blocker, ARB, aspirin"],a:1,e:"The 4 pillars: ARNI (or ACEi/ARB), evidence-based beta-blocker, MRA, and SGLT2 inhibitor — all reduce mortality/remodeling."},
+ {q:"Which beta-blockers are proven (evidence-based) for use in HFrEF?",o:["Atenolol, propranolol, sotalol","Carvedilol, metoprolol succinate, bisoprolol (± nebivolol)","Esmolol, labetalol, timolol","Pindolol, acebutolol, nadolol","Any beta-blocker"],a:1,e:"Only carvedilol, metoprolol succinate, and bisoprolol (plus nebivolol in ESC/Thai) are evidence-based for HFrEF."},
+ {q:"Sacubitril (the ARNI component) lowers mortality in HF by inhibiting which enzyme?",o:["ACE","Neprilysin","Renin","PDE-3","HMG-CoA reductase"],a:1,e:"Sacubitril inhibits neprilysin, preserving natriuretic peptides; combined with valsartan (ARB) as ARNI."},
+ {q:"Digoxin toxicity classically causes which visual disturbance?",o:["Blue-tinted vision","Yellow-green vision / halos (xanthopsia)","Tunnel vision","Night blindness","Red-green color blindness"],a:1,e:"Digoxin toxicity → xanthopsia (yellow-green vision, halos); also nausea, arrhythmia. Risk ↑ with hypokalemia and renal impairment."},
+ {q:"Ivabradine lowers heart rate by inhibiting which current, and requires which rhythm to be effective?",o:["Fast Na current; atrial fibrillation","Funny current (If) at the SA node; sinus rhythm with HR ≥70","L-type Ca current; any rhythm","K current; atrial flutter","Late Na current; junctional rhythm"],a:1,e:"Ivabradine blocks the If (funny) current at the SA node; indicated in sinus rhythm with resting HR ≥70 on maximal beta-blocker. ADR: phosphenes."},
+ {q:"Which class of drugs is HARMFUL and should be avoided in HFrEF?",o:["SGLT2 inhibitors","Non-dihydropyridine CCBs (verapamil/diltiazem)","MRAs","ARNI","Beta-blockers"],a:1,e:"Non-DHP CCBs, NSAIDs, thiazolidinediones, class IC antiarrhythmics, and dronedarone are harmful/avoided in HFrEF."},
+ {q:"For an MRA (spironolactone), therapy should be STOPPED immediately if serum potassium rises above:",o:["5.0 mmol/L","5.5 mmol/L","6.0 mmol/L","4.5 mmol/L","4.0 mmol/L"],a:2,e:"K >6.0 (or Scr >3.5 / eGFR <20) → stop MRA. K >5.5 → halve dose and monitor closely."},
+ {q:"Vericiguat improves outcomes in worsening HF by stimulating which target?",o:["Soluble guanylate cyclase (sGC)","Neprilysin","PDE-3","Beta-1 receptor","SGLT2"],a:0,e:"Vericiguat stimulates soluble guanylate cyclase → ↑cGMP → vasodilation. Avoid with PDE5 inhibitors."},
+ {q:"Digoxin requires dose adjustment in renal impairment because it is:",o:["Metabolized entirely by CYP3A4","Excreted mainly unchanged by the kidney","Highly protein bound","Removed by dialysis","A prodrug"],a:1,e:"Digoxin is eliminated 50–70% unchanged renally (t½ ~38 h) and is NOT dialyzable → adjust in CKD."},
+ {q:"Finerenone, a non-steroidal MRA recently approved for HFpEF/HFmrEF, shares which main adverse effect with spironolactone?",o:["Gynecomastia","Hyperkalemia","Ototoxicity","Cough","Photosensitivity"],a:1,e:"Finerenone causes hyperkalemia and a small eGFR dip, but has far less gynecomastia than spironolactone."}
+]},
+{name:"10. Inotropes & Vasopressors", qs:[
+ {q:"Norepinephrine, the first-line vasopressor in septic (distributive) shock, acts predominantly on which receptor?",o:["β2","α1","D1","M2","β2 and D1"],a:1,e:"Norepinephrine is a potent α1 agonist (with some β1) → vasoconstriction, ↑SBP/DBP, minimal net change in CO."},
+ {q:"At medium doses (3–10 µg/kg/min), dopamine acts predominantly on which receptor?",o:["D1 (renal vasodilation)","β1 (inotropy/chronotropy)","α1 (vasoconstriction)","β2","M3"],a:1,e:"Dopamine is dose-dependent: low = D1 (renal), medium = β1 (inotrope), high (>10) = α1 (vasoconstriction)."},
+ {q:"Dobutamine is best described as which type of agent, useful in cardiogenic shock with adequate blood pressure?",o:["Pure α1 agonist","Predominant β1 agonist (inodilator effect)","Pure vasoconstrictor","PDE-3 inhibitor","Calcium sensitizer"],a:1,e:"Dobutamine is predominantly β1 (β1:β2 ≈ 3:1) → strong inotropy with mild vasodilation."},
+ {q:"Milrinone increases contractility while causing vasodilation ('inodilator') by:",o:["Blocking beta receptors","Inhibiting phosphodiesterase-3 → ↑cAMP","Sensitizing troponin C","Activating alpha-1 receptors","Blocking L-type Ca channels"],a:1,e:"Milrinone inhibits PDE-3 → ↑cAMP in myocardium (inotropy) and vascular smooth muscle (vasodilation); works independently of beta-receptors."},
+ {q:"Why are milrinone and levosimendan particularly useful in a patient on chronic beta-blockers who decompensates?",o:["They are beta-agonists","They act independently of the beta-adrenergic pathway","They block alpha receptors","They are renally cleared","They have no vasodilation"],a:1,e:"Both are inodilators that bypass the beta-receptor, so their effect is not blunted by beta-blockade."},
+ {q:"Levosimendan increases contractility by which unique mechanism, resulting in less arrhythmogenicity?",o:["Increasing calcium influx into myocytes","Binding troponin C to sensitize myofilaments to existing calcium","Blocking potassium channels","Inhibiting Na-K ATPase","Stimulating beta-1 receptors"],a:1,e:"Levosimendan binds troponin C (Ca sensitizer) without increasing Ca influx → less arrhythmia; also opens KATP → vasodilation. Active metabolites act 7–9 days."},
+ {q:"Which catecholamine, at high doses, most increases lactate, tachycardia, and arrhythmia risk?",o:["Dobutamine","Epinephrine","Dopamine (low dose)","Milrinone","Levosimendan"],a:1,e:"Epinephrine (α1+β1+β2) strongly raises O2 demand, lactate, HR, and arrhythmia risk; studies favor norepinephrine-dobutamine over epinephrine in cardiogenic shock."},
+ {q:"Dobutamine is relatively contraindicated in which condition?",o:["Septic shock","Hypertrophic cardiomyopathy with outflow obstruction","Bradycardia","Hypotension","Atrial fibrillation"],a:1,e:"Its inotropy/tachycardia worsen dynamic LVOT obstruction in HCM; also less effective in significant aortic stenosis."},
+ {q:"Extravasation of norepinephrine is dangerous because the drug is a potent:",o:["Alkaline irritant","Vesicant causing severe ischemic necrosis","Osmotic agent","Photosensitizer","Neurotoxin"],a:1,e:"NE is a vesicant (low pH, potent vasoconstrictor) → local ischemic necrosis; prefer central-line administration."},
+ {q:"Catecholamines such as norepinephrine and epinephrine are metabolized by which enzymes, giving a very short half-life?",o:["CYP3A4 and CYP2D6","COMT and MAO","Acetylation and glucuronidation","Plasma esterases only","Renal excretion unchanged"],a:1,e:"Catecholamines are inactivated by COMT and MAO; t½ is very short (~2 min)."}
+]},
+{name:"11. Abnormal ECG / Arrhythmia", qs:[
+ {q:"Which is the MOST common mechanism of tachyarrhythmias?",o:["Enhanced automaticity","Reentry","Early afterdepolarization","Delayed afterdepolarization","Triggered activity"],a:1,e:"Reentry (requires two pathways, unidirectional block, and slow conduction) is the most common mechanism (AVNRT, AVRT, flutter, scar-VT)."},
+ {q:"Early afterdepolarizations (EADs), associated with a prolonged QT interval, classically trigger which arrhythmia?",o:["Atrial fibrillation","Torsades de pointes (polymorphic VT)","Sinus bradycardia","First-degree AV block","Atrial flutter"],a:1,e:"EADs occur in phase 2/3 with QT prolongation → torsades de pointes ('R-on-T')."},
+ {q:"Delayed afterdepolarizations (DADs) are caused by intracellular calcium overload and are classically seen in:",o:["Long QT syndrome","Digoxin toxicity (e.g., bidirectional VT) and catecholamine excess","First-degree AV block","Sinus tachycardia","Wenckebach block"],a:1,e:"DADs occur after repolarization from Ca overload → digoxin toxicity (bidirectional VT), CPVT, ischemia."},
+ {q:"On ECG, a regular WIDE-complex tachycardia in a patient with prior MI should be considered which arrhythmia until proven otherwise?",o:["Sinus tachycardia","AVNRT","Ventricular tachycardia","Atrial flutter","Multifocal atrial tachycardia"],a:2,e:"Wide + regular tachycardia = VT until proven otherwise, especially with structural heart disease/prior MI."},
+ {q:"An irregularly irregular narrow-complex tachycardia with NO discernible P waves is:",o:["Atrial flutter","Atrial fibrillation","AVNRT","Sinus tachycardia","Junctional tachycardia"],a:1,e:"Atrial fibrillation: irregularly irregular rhythm without organized P waves (often triggered from pulmonary veins)."},
+ {q:"The ECG triad of Wolff-Parkinson-White (WPW) syndrome is:",o:["Long PR, narrow QRS, tall T","Short PR, delta wave, wide QRS","Prolonged QT, U wave, ST depression","Peaked P, RBBB, deep S","Saw-tooth flutter waves"],a:1,e:"WPW (accessory pathway): short PR + delta wave (slurred QRS upstroke) + wide QRS."},
+ {q:"Adenosine terminates which type of supraventricular tachycardia?",o:["Atrial flutter","Atrial fibrillation","AV-node–dependent reentry (AVNRT/AVRT)","Multifocal atrial tachycardia","Sinus tachycardia"],a:2,e:"Adenosine transiently blocks the AV node → terminates AV-node–dependent reentry (AVNRT/orthodromic AVRT); it unmasks (not terminates) flutter/atrial tach."},
+ {q:"A regular narrow-complex tachycardia with a pseudo-r′ in V1 and retrograde P waves is most consistent with:",o:["Atrial fibrillation","Typical slow-fast AVNRT","Ventricular tachycardia","Sinus tachycardia","Atrial flutter"],a:1,e:"Typical (slow-fast) AVNRT: narrow regular QRS with retrograde P (pseudo-r′ in V1, pseudo-S in inferior leads)."},
+ {q:"Atrial flutter is characterized on ECG by:",o:["Absent P waves and irregular rhythm","'Sawtooth' flutter waves, often with 2:1 conduction","Delta waves","Prolonged QT","Wide monomorphic QRS"],a:1,e:"Atrial flutter (macro-reentry): sawtooth flutter waves ~300/min, commonly 2:1 AV conduction (ventricular ~150)."},
+ {q:"Multifocal atrial tachycardia (MAT), often seen in COPD, is defined by:",o:["A single P morphology","≥3 distinct P-wave morphologies","No P waves","Delta waves","Sawtooth waves"],a:1,e:"MAT: ≥3 different P-wave morphologies (enhanced automaticity/multiple foci), classically associated with COPD."}
+]}
+,
+{name:"12. Antiarrhythmic Drugs", qs:[
+ {q:"In the Vaughan Williams classification, Class III antiarrhythmics act by blocking which channel?",o:["Sodium","Potassium","Calcium","Beta receptor","Funny current"],a:1,e:"Class III = K-channel blockers (amiodarone, sotalol, dofetilide, ibutilide) → prolong repolarization/APD → ↑QT."},
+ {q:"Which Class I subclass has the GREATEST effect on conduction velocity (marked QRS widening)?",o:["Class IA","Class IB","Class IC","All equal","Class II"],a:2,e:"Effect on conduction: IC > IA > IB. Class IC (flecainide, propafenone) markedly slows conduction (QRS widening)."},
+ {q:"Lidocaine (Class IB) is MOST useful for which type of arrhythmia?",o:["Atrial fibrillation","Atrial flutter","Ventricular arrhythmias, especially in ischemic tissue","AVNRT","Sinus tachycardia"],a:2,e:"Class IB preferentially affects ischemic/depolarized ventricular tissue and shortens APD; little effect on atria."},
+ {q:"Flecainide and propafenone (Class IC) should be AVOIDED in patients with:",o:["Normal hearts","Prior MI or structural heart disease (e.g., HFrEF)","Young age","Atrial fibrillation","Hypertension without heart disease"],a:1,e:"Class IC agents are proarrhythmic in structural heart disease/post-MI (CAST trial showed increased mortality)."},
+ {q:"Procainamide (Class IA) chronic use is associated with which distinctive adverse effect?",o:["Pulmonary fibrosis","Drug-induced lupus-like syndrome","Thyroid dysfunction","Gingival hyperplasia","Corneal deposits"],a:1,e:"Procainamide → drug-induced lupus (anti-histone antibodies); its metabolite NAPA has Class III effect → QT prolongation/TdP."},
+ {q:"Amiodarone can cause toxicity in many organs. Which is a recognized adverse effect?",o:["Pulmonary fibrosis","Thyroid dysfunction","Corneal microdeposits and blue-gray skin","Hepatotoxicity","All of the above"],a:4,e:"Amiodarone is multi-system toxic: lungs (fibrosis), thyroid (contains iodine), skin (blue-gray, photosensitivity), eyes (corneal deposits), liver, neuro."},
+ {q:"Despite its multi-organ toxicity, amiodarone is often preferred in patients with which condition because it is relatively safe there?",o:["Hyperthyroidism","Heart failure with reduced EF (HFrEF)","Pulmonary fibrosis","Liver cirrhosis","Long QT syndrome"],a:1,e:"Amiodarone is one of the few antiarrhythmics considered safe in HFrEF/structural heart disease (low proarrhythmic risk despite QT prolongation)."},
+ {q:"Adenosine, used to terminate SVT, is CONTRAINDICATED in which condition?",o:["Hypertension","Asthma/COPD and high-grade AV block","Diabetes","Hyperlipidemia","Peptic ulcer"],a:1,e:"Adenosine (ultra-short t½ <10 s) can cause bronchospasm and AV block; avoid in asthma/COPD, 2nd/3rd-degree AV block, sinus node dysfunction."},
+ {q:"Which drug is the treatment of choice for torsades de pointes?",o:["Amiodarone","Lidocaine","Intravenous magnesium sulfate","Verapamil","Digoxin"],a:2,e:"IV magnesium sulfate terminates/prevents torsades by inhibiting Ca influx (afterdepolarizations)."},
+ {q:"A patient with symptomatic AF and HFrEF (LVEF 20%) needs rhythm control. Which is the SAFEST antiarrhythmic?",o:["Flecainide","Propafenone","Dronedarone","Amiodarone","Verapamil"],a:3,e:"Amiodarone is safe in HFrEF. Flecainide/propafenone are contraindicated in structural disease; dronedarone and verapamil are contraindicated/harmful in HFrEF."}
+]},
+{name:"13. Lipid-Lowering Agents", qs:[
+ {q:"Statins lower LDL-C primarily by which mechanism?",o:["Blocking intestinal cholesterol absorption","Inhibiting HMG-CoA reductase → upregulating hepatic LDL receptors","Degrading PCSK9 mRNA","Activating PPAR-alpha","Binding bile acids"],a:1,e:"Statins inhibit HMG-CoA reductase → ↓hepatic cholesterol → ↑LDL receptor expression → ↑LDL clearance."},
+ {q:"Which statin regimen is considered HIGH-intensity (LDL-C lowering ≥50%)?",o:["Simvastatin 20 mg","Pravastatin 40 mg","Atorvastatin 40–80 mg or rosuvastatin 20–40 mg","Lovastatin 20 mg","Fluvastatin 40 mg"],a:2,e:"High-intensity = atorvastatin 40–80 mg or rosuvastatin 20–40 mg (LDL ↓≥50%)."},
+ {q:"Combining a statin with GEMFIBROZIL markedly increases the risk of which adverse effect, via OATP1B1 inhibition?",o:["Hepatic failure","Rhabdomyolysis","Cholelithiasis","Hyperkalemia","Pancreatitis"],a:1,e:"Gemfibrozil-glucuronide inhibits OATP1B1 (↓statin hepatic uptake → systemic accumulation) plus additive myotoxicity → rhabdomyolysis. Use fenofibrate instead."},
+ {q:"Ezetimibe lowers LDL-C by inhibiting which intestinal target?",o:["HMG-CoA reductase","NPC1L1 transporter","PCSK9","ATP-citrate lyase","PPAR-alpha"],a:1,e:"Ezetimibe blocks the NPC1L1 cholesterol transporter on enterocytes; adds ~15–22% LDL reduction and reduces MACE with statins."},
+ {q:"Inclisiran lowers LDL-C by which novel mechanism?",o:["Monoclonal antibody against PCSK9","siRNA that degrades PCSK9 mRNA in hepatocytes","Inhibiting HMG-CoA reductase","Blocking NPC1L1","Activating LDL receptor directly"],a:1,e:"Inclisiran is a small interfering RNA (siRNA) that degrades PCSK9 mRNA → less PCSK9 → more LDL receptors; given SC twice yearly."},
+ {q:"PCSK9 inhibitors (alirocumab, evolocumab) reduce LDL-C by:",o:["Blocking cholesterol synthesis","Preventing PCSK9-mediated degradation of LDL receptors (↑LDL receptor recycling)","Inhibiting bile acid reabsorption","Activating lipoprotein lipase","Blocking NPC1L1"],a:1,e:"PCSK9 normally degrades LDL receptors; inhibiting it increases LDL receptor recycling → marked LDL reduction (up to 85% with statin + ezetimibe)."},
+ {q:"Bempedoic acid causes which characteristic adverse effects?",o:["Cough and angioedema","Hyperuricemia/gout and tendon rupture (e.g., Achilles)","Flushing and pruritus","Cholelithiasis","Hepatic steatosis"],a:1,e:"Bempedoic acid (ATP-citrate lyase inhibitor, acts upstream of HMG-CoA, liver-selective) → hyperuricemia (OAT2 inhibition) and tendon rupture."},
+ {q:"Fibrates (e.g., fenofibrate) lower triglycerides mainly by activating which receptor?",o:["PPAR-alpha","PPAR-gamma","LXR","FXR","PCSK9"],a:0,e:"Fibrates activate PPAR-α → ↓hepatic TG synthesis, ↑TG clearance (LPL), ↑HDL; main indication is hypertriglyceridemia."},
+ {q:"Which lipid-lowering agent markedly raises HDL but causes flushing and has NO proven CV outcome benefit in modern trials?",o:["Niacin (nicotinic acid)","Ezetimibe","Rosuvastatin","Evolocumab","Colesevelam"],a:0,e:"Niacin raises HDL markedly but causes flushing/itching and showed no CV benefit (AIM-HIGH, HPS2-THRIVE) → limited use."},
+ {q:"For a patient with established ASCVD at very-high risk, the secondary-prevention LDL-C goal is approximately:",o:["<130 mg/dL","<100 mg/dL","<70 mg/dL","<50 mg/dL (and ≥50% reduction)","<160 mg/dL"],a:3,e:"Very-high-risk secondary prevention: LDL-C <50 mg/dL and ≥50% reduction; add ezetimibe ± PCSK9i/inclisiran if not achieved."}
+]}
+]; // END_DATA
+
+/* ===== ENGINE ===== */
+let state={topic:null,idx:0,answers:[],pool:[]};
+const home=document.getElementById('home'),quiz=document.getElementById('quiz'),result=document.getElementById('result');
+const LETTERS=['A','B','C','D','E'];
+
+function renderHome(){
+  home.classList.remove('hidden');quiz.classList.add('hidden');result.classList.add('hidden');
+  let total=DATA.reduce((s,t)=>s+t.qs.length,0);
+  let h=`<div class="menu"><button class="topic-btn allbtn" onclick="start(-1)">▶ START ALL ${total} QUESTIONS</button>`;
+  DATA.forEach((t,i)=>{h+=`<button class="topic-btn" onclick="start(${i})"><b>${t.name}</b><span>${t.qs.length} questions</span></button>`;});
+  h+=`</div>`;home.innerHTML=h;
+}
+function start(i){
+  state.topic=i;state.idx=0;
+  if(i===-1){state.pool=[];DATA.forEach((t)=>t.qs.forEach(q=>state.pool.push({...q,topic:t.name})));}
+  else{state.pool=DATA[i].qs.map(q=>({...q,topic:DATA[i].name}));}
+  state.answers=new Array(state.pool.length).fill(null);
+  home.classList.add('hidden');result.classList.add('hidden');quiz.classList.remove('hidden');
+  renderQ();
+}
+function renderQ(){
+  const q=state.pool[state.idx];const chosen=state.answers[state.idx];
+  const pct=Math.round((state.idx)/state.pool.length*100);
+  let h=`<div class="bar"><button class="btn" onclick="renderHome()">☰ Menu</button>
+    <span class="tag">${q.topic}</span>
+    <span class="tag">Q ${state.idx+1} / ${state.pool.length}</span>
+    <span class="tag">Score: ${score()}</span></div>
+    <div class="progress"><div style="width:${pct}%"></div></div>
+    <div class="qcard"><div class="qmeta"><span>Question ${state.idx+1}</span></div>
+    <div class="qtext">${q.q}</div>`;
+  q.o.forEach((opt,i)=>{
+    let cls='opt';
+    if(chosen!==null){
+      if(i===q.a)cls+=' correct';
+      else if(i===chosen)cls+=' wrong';
+    }
+    h+=`<button class="${cls}" ${chosen!==null?'disabled':''} onclick="choose(${i})"><span class="lead">${LETTERS[i]}</span>${opt}</button>`;
+  });
+  h+=`<div class="exp ${chosen!==null?'show':''}"><b>${chosen===q.a?'✅ Correct':'❌ Incorrect'} — Answer: ${LETTERS[q.a]}.</b> ${q.e}</div>`;
+  h+=`<div class="nav"><button class="btn" onclick="prev()" ${state.idx===0?'disabled':''}>← Prev</button>`;
+  if(state.idx<state.pool.length-1)h+=`<button class="btn primary" onclick="next()">Next →</button>`;
+  else h+=`<button class="btn primary" onclick="finish()">Finish ✓</button>`;
+  h+=`</div></div>`;
+  quiz.innerHTML=h;window.scrollTo(0,0);
+}
+function choose(i){if(state.answers[state.idx]===null){state.answers[state.idx]=i;renderQ();}}
+function next(){if(state.idx<state.pool.length-1){state.idx++;renderQ();}}
+function prev(){if(state.idx>0){state.idx--;renderQ();}}
+function score(){return state.answers.reduce((s,a,i)=>s+(a===state.pool[i].a?1:0),0);}
+function finish(){
+  quiz.classList.add('hidden');result.classList.remove('hidden');
+  const sc=score(),tot=state.pool.length,pct=Math.round(sc/tot*100);
+  let h=`<div class="score"><div class="big">${sc} / ${tot}</div><div>${pct}% correct</div>
+    <div style="margin-top:12px"><button class="btn primary" onclick="start(state.topic)">↻ Retry</button>
+    <button class="btn" onclick="renderHome()">☰ Menu</button></div></div>`;
+  h+=`<div class="qcard"><b>Review</b>`;
+  state.pool.forEach((q,i)=>{
+    const a=state.answers[i];const ok=a===q.a;
+    h+=`<div class="review-item"><span class="${ok?'rc':'rw'}">${ok?'✔':'✘'} Q${i+1}.</span> ${q.q}<br>
+      <small>Your answer: ${a===null?'—':LETTERS[a]} · Correct: <b>${LETTERS[q.a]}</b></small></div>`;
+  });
+  h+=`</div>`;result.innerHTML=h;window.scrollTo(0,0);
+}
+renderHome();
+</script>
+</body>
+</html>
