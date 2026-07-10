@@ -52,7 +52,7 @@
 <body>
 <header>
   <h1>🫀 CVS II — MCQ Practice Bank</h1>
-  <p>150 questions · 13 topics · English · 5 options with explanations — CVS II (322334), Univ. of Phayao</p>
+  <p>170 questions · 15 topics · English · 5 options with explanations — CVS II (322334), Univ. of Phayao</p>
 </header>
 <div class="wrap">
   <div id="home"></div>
@@ -244,6 +244,31 @@ const DATA = [
  {q:"Which lipid-lowering agent markedly raises HDL but causes flushing and has NO proven CV outcome benefit in modern trials?",o:["Niacin (nicotinic acid)","Ezetimibe","Rosuvastatin","Evolocumab","Colesevelam"],a:0,e:"Niacin raises HDL markedly but causes flushing/itching and showed no CV benefit (AIM-HIGH, HPS2-THRIVE) → limited use."},
  {q:"For a patient with established ASCVD at very-high risk, the secondary-prevention LDL-C goal is approximately:",o:["<130 mg/dL","<100 mg/dL","<70 mg/dL","<50 mg/dL (and ≥50% reduction)","<160 mg/dL"],a:3,e:"Very-high-risk secondary prevention: LDL-C <50 mg/dL and ≥50% reduction; add ezetimibe ± PCSK9i/inclisiran if not achieved."}
 ]}
+,
+{name:"14. Antithrombotic & Fibrinolytic", qs:[
+ {q:"Aspirin exerts its antiplatelet effect by:",o:["Reversibly blocking the P2Y12 receptor","Irreversibly inhibiting COX-1, reducing thromboxane A2","Blocking GPIIb/IIIa receptors","Inhibiting factor Xa","Activating antithrombin"],a:1,e:"Aspirin irreversibly acetylates COX-1 → ↓TXA2 → ↓platelet aggregation for the platelet lifespan (7–10 days)."},
+ {q:"Which P2Y12 inhibitor causes dyspnea and ventricular pauses due to inhibition of adenosine uptake (ENT-1)?",o:["Clopidogrel","Prasugrel","Ticagrelor","Cangrelor","Aspirin"],a:2,e:"Ticagrelor inhibits ENT-1 → ↑extracellular adenosine → dyspnea and SA/AV nodal suppression (pauses). It is also reversible and not a prodrug."},
+ {q:"Clopidogrel's antiplatelet efficacy can be reduced in patients who are poor metabolizers of which enzyme (it is a prodrug)?",o:["CYP3A4","CYP2C19","CYP2D6","UGT1A1","CYP1A2"],a:1,e:"Clopidogrel is a prodrug requiring CYP2C19 activation; poor metabolizers have reduced antiplatelet response."},
+ {q:"Which anticoagulant does NOT act through factor Xa (directly or via antithrombin)?",o:["Apixaban","Rivaroxaban","Fondaparinux","Enoxaparin","Dabigatran"],a:4,e:"Dabigatran is a direct thrombin (factor IIa) inhibitor. Apixaban/rivaroxaban inhibit Xa directly; fondaparinux/enoxaparin enhance antithrombin-mediated Xa inhibition."},
+ {q:"Unfractionated heparin is monitored with which test and carries the highest risk of which complication?",o:["INR; skin necrosis","aPTT; heparin-induced thrombocytopenia (HIT)","Anti-Xa; teratogenicity","PT; hyperkalemia","Bleeding time; anaphylaxis"],a:1,e:"UFH is monitored by aPTT and has the highest HIT risk. It inhibits both IIa and Xa via antithrombin; reversed by protamine."},
+ {q:"Warfarin inhibits synthesis of vitamin K-dependent factors II, VII, IX, and X. Which enzyme does it target?",o:["Factor Xa","VKORC1 (vitamin K epoxide reductase)","Antithrombin","Thrombin","COX-1"],a:1,e:"Warfarin inhibits VKORC1 → reduces functional factors II, VII, IX, X and proteins C & S. Narrow index → monitor INR (target 2–3)."},
+ {q:"A patient on warfarin starts rifampin. What is the expected effect on INR?",o:["INR increases (enzyme inhibition)","INR decreases (CYP2C9 induction increases warfarin metabolism)","No change","INR becomes unmeasurable","Immediate bleeding"],a:1,e:"Rifampin induces CYP2C9 → ↑warfarin metabolism → ↓INR (subtherapeutic). Inhibitors (amiodarone, fluconazole, cotrimoxazole) raise INR."},
+ {q:"A patient with atrial fibrillation and end-stage renal disease (CrCl 10 mL/min) needs acute anticoagulation. Which is most appropriate?",o:["Dabigatran","Rivaroxaban","Enoxaparin","Unfractionated heparin","Fondaparinux"],a:3,e:"UFH is not renally cleared and is reversible (protamine) → preferred in severe renal failure. Dabigatran (80% renal), LMWH, and fondaparinux accumulate."},
+ {q:"Which is the correct reversal agent for dabigatran?",o:["Protamine sulfate","Vitamin K","Idarucizumab","Andexanet alfa","Fresh frozen plasma"],a:2,e:"Idarucizumab reverses dabigatran; andexanet alfa reverses factor Xa inhibitors; protamine reverses heparin; vitamin K/PCC reverse warfarin."},
+ {q:"A patient receiving a fibrinolytic for STEMI develops hypotension, urticaria, wheezing, and facial swelling. Which agent is most likely responsible?",o:["Alteplase","Tenecteplase","Streptokinase","Reteplase","Heparin"],a:2,e:"Streptokinase (bacterial protein) causes allergic reactions/anaphylaxis and hypotension; it must not be repeated within 6 months due to neutralizing antibodies."}
+]},
+{name:"15. Chronic Stable Angina", qs:[
+ {q:"Anti-anginal drugs work fundamentally by:",o:["Increasing myocardial oxygen demand","Reducing oxygen demand and/or increasing oxygen supply","Only dilating veins","Only increasing heart rate","Blocking platelet aggregation"],a:1,e:"Angina = O2 demand > supply; drugs reduce demand (BB, non-DHP CCB, ivabradine) and/or increase supply (nitrates, DHP-CCB)."},
+ {q:"Beta-blockers relieve angina primarily by:",o:["Direct coronary vasodilation","Reducing heart rate/contractility and prolonging diastolic coronary perfusion time","Opening KATP channels","Blocking late sodium current","Inhibiting fatty acid oxidation"],a:1,e:"Beta-blockers lower HR, contractility, and BP (↓demand) and prolong diastole (↑coronary perfusion time); no direct coronary dilation."},
+ {q:"Which antianginal is especially useful in vasospastic (Prinzmetal) angina?",o:["Beta-blocker monotherapy","Calcium channel blocker","Ivabradine","Ranolazine","Digoxin"],a:1,e:"CCBs (and nitrates) relieve coronary vasospasm. Beta-blocker monotherapy may worsen vasospastic angina (unopposed alpha)."},
+ {q:"Long-acting nitrates require a nitrate-free interval (8–10 h) mainly to prevent:",o:["Reflex bradycardia","Nitrate tolerance","Hyperkalemia","QT prolongation","Rebound hypertension"],a:1,e:"Continuous nitrate exposure causes tolerance (reduced NO bioactivation + sympathetic compensation); a daily nitrate-free interval preserves efficacy."},
+ {q:"Nitrates are absolutely contraindicated with which drug class due to severe hypotension?",o:["Statins","PDE5 inhibitors (sildenafil)","ACE inhibitors","Beta-blockers","Aspirin"],a:1,e:"Nitrates + PDE5 inhibitors → profound hypotension (both raise cGMP). Also avoid in HCM with outflow obstruction and severe aortic stenosis."},
+ {q:"Ivabradine reduces angina by:",o:["Blocking L-type calcium channels","Inhibiting the funny current (If) at the SA node to lower heart rate","Dilating veins","Inhibiting COX-1","Blocking beta receptors"],a:1,e:"Ivabradine inhibits If at the SA node → lowers HR without affecting contractility; add-on in LVEF ≤40% with HR ≥70 in sinus rhythm. ADR: phosphenes."},
+ {q:"Ranolazine, a 'hemodynamically neutral' antianginal, acts by:",o:["Opening KATP channels","Inhibiting the late inward sodium current → less calcium overload","Blocking beta-1 receptors","Direct arterial vasodilation","Inhibiting fatty acid oxidation"],a:1,e:"Ranolazine inhibits late Na current → ↓Na → ↓Ca overload, improving diastolic relaxation with minimal HR/BP effect. ADR: QT prolongation; avoid with strong CYP3A4 inhibitors."},
+ {q:"Trimetazidine is contraindicated in which condition because it can cause/worsen movement disorders?",o:["Diabetes mellitus","Parkinson's disease","Hypertension","Asthma","Peptic ulcer"],a:1,e:"Trimetazidine (a metabolic modifier shifting fatty-acid to glucose oxidation) can cause parkinsonism/tremor → contraindicated in Parkinson's disease."},
+ {q:"A 66-year-old with ischemic cardiomyopathy (LVEF 30%), sinus rhythm, HR 88, on bisoprolol/ARNI/spironolactone/dapagliflozin still has exertional angina. Best add-on antianginal?",o:["Verapamil","Nicorandil","Ivabradine","Amlodipine","Trimetazidine"],a:2,e:"Ivabradine is indicated for symptomatic CCS with LVEF ≤40% and HR ≥70 in sinus rhythm. Verapamil is contraindicated in HFrEF."},
+ {q:"Which antianginal is the hybrid nitrate/KATP-channel opener that characteristically causes oral, anal, or GI ulceration?",o:["Ranolazine","Nicorandil","Trimetazidine","Isosorbide mononitrate","Amlodipine"],a:1,e:"Nicorandil has nitrate-like activity plus KATP-channel opening (veno + arterial dilation); a distinctive adverse effect is mucosal (oral/anal/GI) ulceration."}
+]}
 ]; // END_DATA
 
 /* ===== ENGINE ===== */
@@ -251,17 +276,29 @@ let state={topic:null,idx:0,answers:[],pool:[]};
 const home=document.getElementById('home'),quiz=document.getElementById('quiz'),result=document.getElementById('result');
 const LETTERS=['A','B','C','D','E'];
 
+let SHUF=false;
+function toggleShuf(){SHUF=!SHUF;renderHome();}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function prep(q,topic){
+  let it={q:q.q,o:q.o.slice(),a:q.a,e:q.e,topic:topic};
+  if(SHUF){let idx=q.o.map((_,i)=>i);shuffle(idx);it.o=idx.map(k=>q.o[k]);it.a=idx.indexOf(q.a);}
+  return it;
+}
 function renderHome(){
   home.classList.remove('hidden');quiz.classList.add('hidden');result.classList.add('hidden');
   let total=DATA.reduce((s,t)=>s+t.qs.length,0);
-  let h=`<div class="menu"><button class="topic-btn allbtn" onclick="start(-1)">▶ START ALL ${total} QUESTIONS</button>`;
+  let h=`<div style="margin-bottom:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <button class="btn ${SHUF?'primary':''}" onclick="toggleShuf()">🔀 สลับข้อ (Shuffle): ${SHUF?'ON':'OFF'}</button>
+    <span style="font-size:12px;color:var(--mut)">${SHUF?'สุ่มลำดับคำถาม + สลับตัวเลือก':'เรียงตามลำดับปกติ'}</span></div>`;
+  h+=`<div class="menu"><button class="topic-btn allbtn" onclick="start(-1)">▶ START ALL ${total} QUESTIONS</button>`;
   DATA.forEach((t,i)=>{h+=`<button class="topic-btn" onclick="start(${i})"><b>${t.name}</b><span>${t.qs.length} questions</span></button>`;});
   h+=`</div>`;home.innerHTML=h;
 }
 function start(i){
   state.topic=i;state.idx=0;
-  if(i===-1){state.pool=[];DATA.forEach((t)=>t.qs.forEach(q=>state.pool.push({...q,topic:t.name})));}
-  else{state.pool=DATA[i].qs.map(q=>({...q,topic:DATA[i].name}));}
+  if(i===-1){state.pool=[];DATA.forEach((t)=>t.qs.forEach(q=>state.pool.push(prep(q,t.name))));}
+  else{state.pool=DATA[i].qs.map(q=>prep(q,DATA[i].name));}
+  if(SHUF)shuffle(state.pool);
   state.answers=new Array(state.pool.length).fill(null);
   home.classList.add('hidden');result.classList.add('hidden');quiz.classList.remove('hidden');
   renderQ();
